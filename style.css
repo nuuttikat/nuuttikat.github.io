@@ -332,8 +332,8 @@ a { color: inherit; }
   border: 2px solid var(--ink); padding: 8px 14px; transition: background .2s, color .2s;
 }
 .chips li:hover { background: var(--red); border-color: var(--red); color: #fff; }
-.chips-sm { gap: 6px; margin-top: 12px; }
-.chips-sm li { font-size: 11px; font-weight: 600; letter-spacing: .06em; border-width: 1px; padding: 4px 9px; color: #4a4846; }
+.chips-sm { gap: 5px; margin-top: 10px; }
+.chips-sm li { font-size: 9.5px; font-weight: 600; letter-spacing: .06em; border-width: 1px; padding: 3px 7px; color: #4a4846; }
 .skills-legend { margin: -12px 0 32px; font-size: 14px; color: #6f6c69; }
 
 /* ---------- Contact ---------- */
