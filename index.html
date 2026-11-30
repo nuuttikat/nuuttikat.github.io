@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="style.css?v=18">
   <link rel="canonical" href="https://nuuttikat.github.io/">
   <link rel="alternate" hreflang="fi" href="https://nuuttikat.github.io/">
   <link rel="alternate" hreflang="en" href="https://nuuttikat.github.io/en/">
@@ -204,41 +204,42 @@
       <div class="wrap">
         <div class="sec-head reveal"><span class="sec-num">04</span><h2>Osaaminen</h2><span class="sec-rule"></span></div>
         <p class="skills-legend reveal">Isot laatikot: pääosaaminen. Pienet: käytetty töissä, perusteet hallussa.</p>
-        <div class="skills">
+        <div class="skills" id="skills-grid">
           <div class="reveal">
             <h3>Ohjelmointi</h3>
-            <ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>PHP</li><li>SQL</li><li>HTML</li><li>CSS</li></ul>
-            <ul class="chips chips-sm"><li>C#</li></ul>
+            <ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>PHP</li><li>SQL</li><li class="more">HTML</li><li class="more">CSS</li></ul>
+            <ul class="chips chips-sm"><li class="more">C#</li></ul>
           </div>
           <div class="reveal">
             <h3>Front-end</h3>
             <ul class="chips"><li>React</li></ul>
-            <ul class="chips chips-sm"><li>Vite</li><li>React Router</li><li>Tailwind CSS</li><li>ESLint</li><li>WordPress</li></ul>
+            <ul class="chips chips-sm"><li>Vite</li><li>WordPress</li><li class="more">React Router</li><li class="more">Tailwind CSS</li><li class="more">ESLint</li></ul>
           </div>
           <div class="reveal">
             <h3>Back-end &amp; data</h3>
-            <ul class="chips"><li>Node.js</li><li>REST APIs</li><li>MySQL</li><li>PostgreSQL</li><li>JWT-tunnistautuminen</li></ul>
-            <ul class="chips chips-sm"><li>Express</li><li>SQLite</li></ul>
+            <ul class="chips"><li>Node.js</li><li>REST APIs</li><li>PostgreSQL</li><li class="more">MySQL</li><li class="more">JWT-tunnistautuminen</li></ul>
+            <ul class="chips chips-sm"><li class="more">Express</li><li class="more">SQLite</li></ul>
           </div>
           <div class="reveal">
             <h3>Tekoäly &amp; automaatio</h3>
-            <ul class="chips"><li>Tekoälyagentit</li><li>Claude API</li><li>OpenAI API</li><li>Playwright</li></ul>
-            <ul class="chips chips-sm"><li>Vitest</li><li>6+ tekoälykoodaustyökalua testattu</li></ul>
+            <ul class="chips"><li>Tekoälyagentit</li><li>Claude API</li><li>Playwright</li><li class="more">OpenAI API</li></ul>
+            <ul class="chips chips-sm"><li class="more">Vitest</li><li class="more">6+ tekoälykoodaustyökalua testattu</li></ul>
           </div>
           <div class="reveal">
             <h3>Työkalut &amp; järjestelmät</h3>
-            <ul class="chips"><li>Git &amp; GitHub</li><li>GitHub Actions</li><li>cPanel</li><li>Linux Server</li><li>Windows Server</li><li>Microsoft Office</li></ul>
-            <ul class="chips chips-sm"><li>Docker</li><li>Azure</li></ul>
+            <ul class="chips"><li>Git &amp; GitHub</li><li>GitHub Actions</li><li>Linux Server</li><li class="more">cPanel</li><li class="more">Windows Server</li><li class="more">Microsoft Office</li></ul>
+            <ul class="chips chips-sm"><li class="more">Docker</li><li class="more">Azure</li></ul>
           </div>
           <div class="reveal">
             <h3>3D</h3>
-            <ul class="chips"><li>3D-mallinnus</li><li>3D-tulostus</li><li>3D-skannaus</li><li>Fusion</li><li>Blender</li><li>Meshmixer</li><li>MeshInspector</li></ul>
+            <ul class="chips"><li>3D-mallinnus</li><li>3D-tulostus</li><li>3D-skannaus</li><li class="more">Fusion</li><li class="more">Blender</li><li class="more">Meshmixer</li><li class="more">MeshInspector</li></ul>
           </div>
           <div class="reveal">
             <h3>Kielet</h3>
-            <ul class="chips"><li>Suomi</li><li>Englanti · sujuva luetun &amp; kuullun ymmärtäminen</li><li>Englanti · hyvä suullinen taito</li></ul>
+            <ul class="chips"><li>Suomi · äidinkieli</li><li>Englanti · hyvä</li><li class="more">Englanti · sujuva luetun &amp; kuullun ymmärtäminen</li></ul>
           </div>
         </div>
+        <button type="button" class="skills-toggle" aria-expanded="false" aria-controls="skills-grid" data-more="Näytä kaikki taidot" data-less="Näytä vähemmän">Näytä kaikki taidot +</button>
       </div>
     </section>
 
@@ -368,6 +369,13 @@
 
 
   <script>
+    document.querySelectorAll('.skills-toggle').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open');
+        b.setAttribute('aria-expanded', open);
+        b.textContent = open ? b.dataset.less + ' −' : b.dataset.more + ' +';
+      });
+    });
     document.getElementById('year').textContent = new Date().getFullYear();
     (function () {
       var els = document.querySelectorAll('.reveal');
