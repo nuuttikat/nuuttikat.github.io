@@ -189,7 +189,7 @@ a { color: inherit; }
 .stats {
   position: relative; z-index: 4;
   background: var(--ink); color: var(--paper);
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 24px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px;
   padding: 24px var(--pad);
 }
 .stats > div { display: flex; align-items: center; gap: 14px; animation: fade .6s var(--d) both; }
@@ -394,7 +394,6 @@ a { color: inherit; }
    ========================================================== */
 @media (max-width: 1000px) {
   .site-header nav { gap: 22px; }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 860px) {
@@ -422,7 +421,10 @@ a { color: inherit; }
   .site-header .btn { padding: 10px 14px; font-size: 12px; }
   html { scroll-padding-top: 110px; }
   .cards { grid-template-columns: 1fr; }
+  .stats { gap: 12px; padding-block: 20px; }
+  .stats > div { flex-direction: column; align-items: flex-start; gap: 6px; }
   .stats b { font-size: 32px; }
+  .stats span { font-size: 10px; letter-spacing: .06em; }
   .contact-list li { grid-template-columns: 1fr; gap: 4px; }
   .timeline li:hover { padding-inline: 0; background: none; color: inherit; }
 }
